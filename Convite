@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Casamento – Helen & Elizeu</title>
+  <meta name="description" content="Convite de casamento interativo com música, mapa, RSVP e adicionar ao calendário." />
+  <meta property="og:title" content="Convite – Helen & Elizeu" />
+  <meta property="og:description" content="Clique para abrir nosso convite. Confirme presença, veja o local e adicione ao seu calendário." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1200&auto=format&fit=crop" />
+  <meta name="theme-color" content="#7c3aed" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f0e12;               /* fundo geral */
+      --card:#181622;              /* cartões */
+      --acc:#a78bfa;               /* destaque */
+      --txt:#f3f4f6;               /* texto principal */
+      --muted:#b3b5bd;             /* texto secundário */
+      --ring:#c4b5fd;              /* borda/brilho */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:radial-gradient(1200px 800px at 10% 10%, #1e1b2e 0%, var(--bg) 70%),
+               radial-gradient(600px 600px at 90% 20%, #2a223f 0%, transparent 70%);
+      color:var(--txt); font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      line-height:1.5; letter-spacing:.2px;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:960px; margin:0 auto; padding:24px}
+    .center{display:grid; place-items:center}
+
+    /* TELA 1 – envelope */
+    #gate{min-height:100dvh; position:relative; overflow:hidden}
+    .envelope{
+      width:min(520px,90vw); aspect-ratio:4/3; position:relative; cursor:pointer;
+      filter:drop-shadow(0 30px 60px rgba(0,0,0,.45));
+    }
+    .env-body{position:absolute; inset:0; background:linear-gradient(180deg,#221c36,#171427);
+      border-radius:20px; border:1px solid #2d2643}
+    .env-flap{position:absolute; inset:0; border-radius:20px; overflow:hidden; pointer-events:none}
+    .env-flap::before{content:""; position:absolute; inset:-40% -10% auto -10%; height:120%;
+      background:conic-gradient(from 180deg at 50% 0%, #292347, #3a2f60, #1d1633, #292347);
+      transform-origin:50% 0%; transform:rotateX(0deg); border-bottom:1px solid #3a2f60;
+      animation:flapFloat 3s ease-in-out infinite alternate}
+    @keyframes flapFloat{to{transform:rotateX(10deg)}}
+    .seal{position:absolute; left:50%; top:54%; translate:-50% -50%; width:120px; height:120px;
+      background:radial-gradient(circle at 30% 30%, #bba6ff, #7c5cf8 55%, #4e3bb5);
+      border-radius:50%; border:1px solid #a48bff; display:grid; place-items:center;
+      box-shadow:0 10px 30px rgba(164,139,255,.35)}
+    .seal span{font-family:"Playfair Display",serif; font-weight:800; font-size:38px; letter-spacing:.06em}
+    .cta{position:absolute; bottom:-64px; left:50%; translate:-50% 0; background:#29243f; color:#fff;
+      padding:10px 16px; border-radius:999px; font-size:14px; border:1px solid #3b3456}
+
+    /* TELA 2 – conteúdo */
+    #app{display:none; min-height:100dvh}
+    header{display:flex; gap:18px; align-items:center; justify-content:space-between; padding:20px 0}
+    .brand{display:flex; gap:14px; align-items:center}
+    .logo{width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,#c4b5fd,#7c5cf8);
+      display:grid; place-items:center; font-weight:800; font-family:"Playfair Display",serif; color:#120f1b}
+    .names{font-family:"Playfair Display",serif; font-size:clamp(22px,3vw,30px); font-weight:700}
+    .date{color:var(--muted); font-size:14px}
+    .controls{display:flex; gap:10px; flex-wrap:wrap}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:12px;
+      border:1px solid #2e2644; background:#1a1627; color:#fff; cursor:pointer; font-weight:600}
+    .btn:hover{border-color:var(--ring); box-shadow:0 0 0 3px rgba(196,181,253,.15)}
+    .btn.secondary{background:transparent}
+
+    .hero{margin:12px 0 24px; padding:26px; border-radius:24px; background:linear-gradient(180deg,#1b1830,#151225);
+      border:1px solid #27213d; display:grid; grid-template-columns:1.2fr .8fr; gap:18px}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}}
+    .hero h1{margin:0 0 8px; font-family:"Playfair Display",serif; font-size:clamp(26px,4vw,40px)}
+    .hero p{margin:6px 0; color:var(--muted)}
+    .card-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    @media (max-width:900px){.card-grid{grid-template-columns:1fr}}
+    .card{background:var(--card); border:1px solid #2a2241; border-radius:18px; padding:18px}
+    .card h3{margin:0 0 6px; font-family:"Playfair Display",serif}
+    .card p{margin:0 0 12px; color:var(--muted)}
+    .action{display:flex; gap:10px; flex-wrap:wrap}
+
+    footer{margin:34px 0 40px; text-align:center; color:var(--muted); font-size:14px}
+
+    /* util */
+    .hidden{display:none !important}
+    .pill{font-size:12px; padding:4px 8px; border:1px solid #3b2f62; border-radius:999px; color:#cfc9f6}
+  </style>
+</head>
+<body>
+  <section id="gate" class="center">
+    <div class="envelope" id="openInvite" aria-label="Abrir convite" role="button" tabindex="0">
+      <div class="env-body"></div>
+      <div class="env-flap"></div>
+      <div class="seal" aria-hidden="true"><span>H & E</span></div>
+      <div class="cta">Clique para abrir o convite</div>
+    </div>
+  </section>
+
+  <section id="app" class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">HE</div>
+        <div>
+          <div class="names">Helen & Elizeu</div>
+          <div class="date">Sábado, 15 de novembro de 2025 · 17:00</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="playBtn" class="btn" aria-pressed="false" title="Tocar música">▶︎ Música</button>
+        <button id="muteBtn" class="btn secondary hidden" title="Pausar música">⏸ Pausar</button>
+        <button id="shareBtn" class="btn secondary" title="Compartilhar">↗ Compartilhar</button>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div>
+        <h1>Você é nosso convidado!</h1>
+        <p>Com alegria, convidamos você para celebrar nosso casamento. Nesta página você encontra local, confirmação de presença, lista de presentes e pode adicionar ao seu calendário.</p>
+        <div class="action" style="margin-top:10px">
+          <a class="btn" id="rsvpLink" href="#" target="_blank" rel="noopener">✅ Confirmar presença</a>
+          <a class="btn secondary" id="mapsLink" href="#" target="_blank" rel="noopener">📍 Como chegar</a>
+        </div>
+        <div style="margin-top:10px">
+          <span class="pill">Traje: esporte fino</span>
+          <span class="pill">Recepção no local</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Adicionar ao calendário</h3>
+        <p>Garanta que você não vai esquecer 😉</p>
+        <div class="action">
+          <a class="btn" id="gcalLink" href="#" target="_blank" rel="noopener">📅 Google Calendar</a>
+          <button class="btn secondary" id="icsBtn">⬇️ Baixar .ics</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>Local da cerimônia</h3>
+        <p>Igreja Exemplo – Av. Sete de Setembro, 1234, Porto Velho – RO</p>
+        <div class="action">
+          <a class="btn" id="wazeLink" href="#" target="_blank" rel="noopener">🚘 Abrir no Waze</a>
+          <a class="btn secondary" id="gmapsLink" href="#" target="_blank" rel="noopener">🗺️ Abrir no Google Maps</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Lista de presentes</h3>
+        <p>Fizemos com carinho uma seleção de presentes.</p>
+        <div class="action">
+          <a class="btn" id="giftsLink" href="#" target="_blank" rel="noopener">🎁 Ver lista</a>
+          <a class="btn secondary" id="pixLink" href="#" target="_blank" rel="noopener">💜 Continha/pix</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Música do casal</h3>
+        <p>Clique para ouvir nossa playlist enquanto navega pelo convite.</p>
+        <div class="action">
+          <a class="btn" id="spotifyLink" href="#" target="_blank" rel="noopener">🎵 Abrir no Spotify</a>
+          <a class="btn secondary" id="ytLink" href="#" target="_blank" rel="noopener">▶️ Abrir no YouTube</a>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Feito com carinho por Helen & Elizeu • Dúvidas? Fale conosco no WhatsApp.
+    </footer>
+  </section>
+
+  <!-- ÁUDIO: tenta autoplay após interação -->
+  <audio id="bgm" preload="auto" loop>
+    <!-- Substitua pelo seu arquivo (ex.: /musica.mp3). Recomendado ~60–120s, volume baixo. -->
+    <source src="music/sample.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    // ====== PERSONALIZAÇÃO RÁPIDA (edite os valores abaixo) ======
+    const DATA = {
+      title: "Casamento – Helen & Elizeu",
+      couple: "Helen & Elizeu",
+      dateISO: "2025-11-15T20:00:00Z",  // UTC (17:00 em Porto Velho = UTC+3 → 20:00Z)
+      endISO:  "2025-11-16T00:00:00Z",  // fim estimado
+      address: "Igreja Exemplo – Av. Sete de Setembro, 1234, Porto Velho – RO",
+      coords: { lat: -8.7612, lng: -63.9039 }, // ajuste para o local real
+      rsvp: "https://forms.gle/SEU_FORMULARIO",
+      gifts: "https://seusite.com/lista-de-presentes",
+      pix:   "https://seusite.com/pix",
+      spotify: "https://open.spotify.com/playlist/SEU_PLAYLIST",
+      youtube: "https://youtu.be/SEU_VIDEO",
+      shareText: "Convite de casamento – Helen & Elizeu",
+      pageURL: typeof location !== 'undefined' ? location.href : "https://seu-dominio.com/convite",
+      whatsapp: "https://wa.me/?text="
+    };
+
+    // ====== ELEMENTOS ======
+    const gate = document.getElementById('gate');
+    const app  = document.getElementById('app');
+    const open = document.getElementById('openInvite');
+    const audio = document.getElementById('bgm');
+    const playBtn = document.getElementById('playBtn');
+    const muteBtn = document.getElementById('muteBtn');
+    const shareBtn = document.getElementById('shareBtn');
+
+    // Links dinâmicos
+    const rsvpLink = document.getElementById('rsvpLink');
+    const mapsLink = document.getElementById('mapsLink');
+    const gcalLink = document.getElementById('gcalLink');
+    const icsBtn   = document.getElementById('icsBtn');
+    const wazeLink = document.getElementById('wazeLink');
+    const gmapsLink= document.getElementById('gmapsLink');
+    const giftsLink= document.getElementById('giftsLink');
+    const pixLink  = document.getElementById('pixLink');
+    const spotifyLink = document.getElementById('spotifyLink');
+    const ytLink      = document.getElementById('ytLink');
+
+    // Preenche links
+    rsvpLink.href = DATA.rsvp;
+    giftsLink.href = DATA.gifts;
+    pixLink.href = DATA.pix;
+    spotifyLink.href = DATA.spotify;
+    ytLink.href = DATA.youtube;
+    const gmapsQuery = encodeURIComponent(`${DATA.address}`);
+    mapsLink.href = `https://www.google.com/maps/search/?api=1&query=${gmapsQuery}`;
+    gmapsLink.href = mapsLink.href;
+    wazeLink.href = `https://waze.com/ul?ll=${DATA.coords.lat}%2C${DATA.coords.lng}&navigate=yes`;
+
+    // Google Calendar link
+    const gTitle = encodeURIComponent(DATA.title);
+    const gDates = `${DATA.dateISO.replace(/[-:]/g, '').replace(/\.\d{3}Z?/, '')}/${DATA.endISO.replace(/[-:]/g, '').replace(/\.\d{3}Z?/, '')}`;
+    const gDetails = encodeURIComponent('Junte-se a nós para celebrar!');
+    const gLocation = encodeURIComponent(DATA.address);
+    gcalLink.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${gTitle}&dates=${gDates}&details=${gDetails}&location=${gLocation}`;
+
+    // Arquivo .ics dinâmico
+    function downloadICS(){
+      const dtStart = DATA.dateISO.replace(/[-:]/g, '').replace(/\.\d{3}Z?/, 'Z');
+      const dtEnd   = DATA.endISO.replace(/[-:]/g, '').replace(/\.\d{3}Z?/, 'Z');
+      const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Convite Interativo//PT-BR\nBEGIN:VEVENT\nUID:${Date.now()}@convite\nDTSTAMP:${dtStart}\nDTSTART:${dtStart}\nDTEND:${dtEnd}\nSUMMARY:${DATA.title}\nDESCRIPTION:Junte-se a nós para celebrar!\nLOCATION:${DATA.address}\nEND:VEVENT\nEND:VCALENDAR`;
+      const blob = new Blob([ics], {type:'text/calendar'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'convite-casamento.ics';
+      document.body.appendChild(a); a.click();
+      URL.revokeObjectURL(url); a.remove();
+    }
+    icsBtn.addEventListener('click', downloadICS);
+
+    // Abrir convite (troca de telas) e tenta autoplay após interação
+    async function showApp(){
+      gate.style.display = 'none';
+      app.style.display = 'block';
+      // Tenta tocar (alguns navegadores só permitem após gesto do usuário)
+      try {
+        audio.volume = 0.4;
+        await audio.play();
+        playBtn.classList.add('hidden');
+        muteBtn.classList.remove('hidden');
+      } catch(err){
+        // Se bloquear, mostra botão de play
+        playBtn.classList.remove('hidden');
+        muteBtn.classList.add('hidden');
+      }
+    }
+    open.addEventListener('click', showApp);
+    open.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); showApp(); } });
+
+    // Controles de música
+    playBtn.addEventListener('click', async ()=>{
+      try{ await audio.play(); playBtn.classList.add('hidden'); muteBtn.classList.remove('hidden'); }catch(e){ alert('Não foi possível iniciar o áudio automaticamente.'); }
+    });
+    muteBtn.addEventListener('click', ()=>{ audio.pause(); muteBtn.classList.add('hidden'); playBtn.classList.remove('hidden'); });
+
+    // Compartilhar/WhatsApp
+    shareBtn.addEventListener('click', async ()=>{
+      const text = `${DATA.shareText} – ${DATA.pageURL}`;
+      if(navigator.share){
+        try{ await navigator.share({title: DATA.title, text: DATA.shareText, url: DATA.pageURL}); }catch(e){}
+      } else {
+        // fallback WhatsApp
+        const link = DATA.whatsapp + encodeURIComponent(text);
+        window.open(link, '_blank');
+      }
+    });
+  </script>
+</body>
+</html>
